@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Heart Disease Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Heart Disease Prediction</h1>
+
+<form action="/predict" method="post">
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Sex (0=Female,1=Male)</label>
+<input type="number" name="sex" required>
+
+<label>Chest Pain Type (0-3)</label>
+<input type="number" name="cp" required>
+
+<label>Resting Blood Pressure</label>
+<input type="number" name="rbp" required>
+
+<label>Cholesterol</label>
+<input type="number" name="chol" required>
+
+<label>Fasting Blood Sugar (0/1)</label>
+<input type="number" name="fbs" required>
+
+<label>Resting ECG</label>
+<input type="number" name="recg" required>
+
+<label>Maximum Heart Rate</label>
+<input type="number" name="mhr" required>
+
+<label>Exercise Angina (0/1)</label>
+<input type="number" name="ea" required>
+
+<label>Old Peak</label>
+<input type="text" name="oldpeak" required>
+
+<label>ST Slope</label>
+<input type="number" name="stslope" required>
+
+<button type="submit">
+Predict
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+{{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
